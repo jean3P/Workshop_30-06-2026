@@ -1,0 +1,32 @@
+# What NOT to send into the Docker build context.
+# Keeps `docker build` fast and avoids accidentally baking 28 GB of weights
+# into the image.
+
+# Model weights (mounted at runtime instead)
+Wan2.2-S2V-14B/
+
+# Wan2.2 repo (the image clones its own fresh copy inside)
+Wan2.2/
+
+# Local virtualenvs from non-container experiments
+.venv/
+venv/
+
+# Workshop runtime artefacts
+.hf_cache/
+outputs/
+examples/
+
+# Jupyter / Python noise
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.pyo
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
